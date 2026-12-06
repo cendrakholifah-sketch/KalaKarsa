@@ -1,0 +1,8 @@
+{
+  "appId": "id.kalakarsa.app",
+  "appName": "KalaKarsa",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}
