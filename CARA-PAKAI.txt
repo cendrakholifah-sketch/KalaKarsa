@@ -1,0 +1,26 @@
+============================================================
+KalaKarsa — Manajemen Waktu, Akademik & Timeline Kepengurusan
+============================================================
+
+CARA MENJALANKAN (PORTABEL):
+1. Ekstrak seluruh isi file ZIP ini ke folder mana saja (misalnya C:\KalaKarsa atau C:\laragon\www\tempoorg).
+2. Klik dua kali file "Jalankan-KalaKarsa.bat".
+3. Browser akan otomatis terbuka ke http://127.0.0.1:8000.
+   (Pastikan sudah terpasang PHP >= 8.2, atau cukup install Laragon).
+
+CARA INSTALL MENJADI APLIKASI DESKTOP (GRATIS):
+1. Buka http://127.0.0.1:8000 menggunakan Google Chrome atau Microsoft Edge.
+2. Login ke workspace, lalu klik tombol "Install App" di pojok kanan atas
+   (atau klik ikon Install di ujung kanan address bar browser).
+3. KalaKarsa akan terpasang sebagai aplikasi mandiri di Desktop / Start Menu.
+
+AKUN DEMO BAWAAN:
+- Di halaman login, cukup klik salah satu tombol "Akses Cepat Demo":
+  * Ketua / BPH : ketua@tempoorg.test   (password: password)
+  * Kadiv       : kadiv@tempoorg.test   (password: password)
+  * Anggota     : anggota@tempoorg.test (password: password)
+
+CATATAN DATABASE:
+- Aplikasi ini memakai SQLite (database/database.sqlite), jadi tidak perlu
+  setup MySQL/phpMyAdmin secara terpisah.
+============================================================

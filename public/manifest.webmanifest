@@ -1,0 +1,19 @@
+{
+  "name": "KalaKarsa — Waktu & Karya Organisasi",
+  "short_name": "KalaKarsa",
+  "description": "Aplikasi manajemen waktu harian, kalender akademik, dan timeline kepengurusan.",
+  "start_url": "/workspace",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f6f2",
+  "theme_color": "#18181b",
+  "icons": [
+    {
+      "src": "/kalakarsa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
