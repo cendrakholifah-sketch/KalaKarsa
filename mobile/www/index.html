@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#18181b" />
   <title>KalaKarsa — Waktu &amp; Karya</title>
   <style>
@@ -23,6 +23,12 @@
       --danger-soft: #fef2f2;
       --teal: #0f766e;
       --teal-soft: #f0fdfa;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --pink: #be185d;
+      --pink-soft: #fdf2f8;
+      --cyan: #0369a1;
+      --cyan-soft: #f0f9ff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
@@ -31,16 +37,18 @@
       color: var(--ink);
       font-size: 14px;
       line-height: 1.45;
-      padding-bottom: 76px;
+      padding-bottom: 84px;
+      overflow-x: hidden;
     }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-    /* Header */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
       display: flex;
@@ -50,23 +58,25 @@
     }
     .brand { display: flex; align-items: center; gap: 9px; }
     .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       background: #18181b;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
     .brand-text strong { display: block; font-size: 15px; letter-spacing: -0.02em; }
-    .brand-text span { display: block; font-size: 10.5px; color: var(--muted); }
+    .brand-text span { display: block; font-size: 11px; color: var(--muted); }
     .top-actions { display: flex; gap: 6px; align-items: center; }
 
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
-      padding: 7px 11px;
-      border-radius: 8px;
+      padding: 7px 12px;
+      border-radius: 9px;
       font-size: 12.5px;
       font-weight: 600;
       border: 1px solid var(--border);
@@ -74,49 +84,115 @@
       color: var(--ink);
       cursor: pointer;
       font-family: inherit;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
+    .btn:active { transform: scale(0.96); }
     .btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
 
-    .container { padding: 14px; max-width: 960px; margin: 0 auto; }
+    .container { padding: 14px; max-width: 720px; margin: 0 auto; }
+
+    /* Hero Spotlight Card */
+    .spotlight {
+      background: #18181b;
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(24, 24, 27, 0.14);
+    }
+    .spotlight .greet { font-size: 11.5px; color: #a1a1aa; font-weight: 500; }
+    .spotlight .next-title { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .spotlight .next-meta { font-size: 11.5px; color: #fbbf24; margin-top: 3px; }
+    .spotlight-badge {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      flex-shrink: 0;
+    }
 
     /* Stats */
     .stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 12px;
+      padding: 9px 8px;
+      text-align: center;
     }
-    .stat-card .lbl { font-size: 11px; color: var(--muted); font-weight: 500; }
-    .stat-card .val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .stat-card .val { font-size: 18px; font-weight: 700; }
+    .stat-card .lbl { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+    /* Search & Filter Chips */
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+    .search-wrap input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .chip-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     /* Controls */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .controls-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .segmented {
       display: inline-flex;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px;
+      border-radius: 9px;
+      padding: 3px;
     }
     .segmented button {
       border: none;
       background: transparent;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
@@ -125,36 +201,39 @@
     }
     .segmented button.active { background: var(--ink); color: #fff; }
 
-    .date-nav { display: flex; align-items: center; gap: 6px; width: 100%; justify-content: space-between; }
+    .date-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .date-nav h2 { font-size: 13.5px; font-weight: 700; text-align: center; }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
     }
     .pad { padding: 14px; }
 
-    /* Schedule Views */
+    /* Hourly */
     .hour-row {
       display: grid;
-      grid-template-columns: 60px 1fr;
+      grid-template-columns: 56px minmax(0, 1fr);
       border-bottom: 1px solid var(--border);
       min-height: 48px;
     }
     .hour-row:last-child { border-bottom: none; }
     .hour-label {
-      padding: 8px;
+      padding: 8px 6px;
       font-size: 11px;
       color: var(--muted);
       border-right: 1px solid var(--border);
       background: var(--surface-2);
+      text-align: center;
     }
-    .hour-slot { padding: 6px 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .hour-slot { padding: 6px 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+
+    /* Event Chips & 9 Categories */
     .chip {
-      padding: 5px 9px;
-      border-radius: 7px;
+      padding: 6px 10px;
+      border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
       display: inline-flex;
@@ -162,46 +241,103 @@
       gap: 6px;
       border: 1px solid transparent;
       cursor: pointer;
+      max-width: 100%;
     }
     .chip.done { opacity: 0.55; text-decoration: line-through; }
-    .cat-rapat { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
-    .cat-proker { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
-    .cat-pribadi { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
-    .cat-deadline { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
-    .cat-akademik { background: var(--teal-soft); color: var(--teal); border-color: #99f6e4; }
+    .check-box {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid currentColor;
+      display: inline-grid;
+      place-items: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
 
-    .month-weekdays, .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
-    .month-weekdays div { text-align: center; padding: 7px 2px; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface-2); border-bottom: 1px solid var(--border); }
-    .month-cell { min-height: 68px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 4px; font-size: 11px; }
+    .cat-rapat { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
+    .cat-proker { background: var(--purple-soft); color: var(--purple); border-color: #ddd6fe; }
+    .cat-akademik { background: var(--teal-soft); color: var(--teal); border-color: #99f6e4; }
+    .cat-ujian { background: var(--pink-soft); color: var(--pink); border-color: #fbcfe8; }
+    .cat-deadline { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .cat-kepanitiaan { background: var(--cyan-soft); color: var(--cyan); border-color: #bae6fd; }
+    .cat-keuangan { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+    .cat-ibadah { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+    .cat-pribadi { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
+
+    /* FIXED Responsive Monthly Calendar Grid */
+    .month-weekdays, .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      width: 100%;
+    }
+    .month-weekdays div {
+      text-align: center;
+      padding: 8px 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .month-cell {
+      min-width: 0;
+      overflow: hidden;
+      min-height: 58px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 5px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
     .month-cell:nth-child(7n) { border-right: none; }
     .month-cell.other { background: #faf9f6; color: #a1a1aa; }
-    .day-num { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 5px; font-weight: 700; font-size: 11px; }
+    .month-cell.selected { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
+    .day-num {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 12px;
+    }
     .day-num.today { background: var(--ink); color: #fff; }
-    .dot-pill { font-size: 9.5px; padding: 1px 4px; border-radius: 4px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+    .dots-row { display: flex; gap: 2.5px; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+    .ev-dot { width: 6px; height: 6px; border-radius: 999px; }
 
-    .year-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; }
-    .year-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--surface-2); cursor: pointer; }
+    .selected-day-box {
+      border-top: 1px solid var(--border);
+      padding: 12px 14px;
+      background: var(--surface-2);
+    }
 
-    /* Cards list (Proker, Academic, Notif) */
+    .year-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
+    .year-card { border: 1px solid var(--border); border-radius: 9px; padding: 10px; background: var(--surface-2); cursor: pointer; text-align: center; }
+
+    /* Cards list */
     .item-card {
       border: 1px solid var(--border);
       background: var(--surface-2);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 11px 12px;
       margin-bottom: 8px;
       cursor: pointer;
     }
     .item-card:last-child { margin-bottom: 0; }
-    .progress-track { height: 6px; background: #e4e2da; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .progress-fill { height: 100%; border-radius: 999px; }
-    .status-pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-top: 5px; }
+    .progress-track { height: 7px; background: #e4e2da; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .status-pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-top: 6px; }
     .st-berjalan { background: var(--accent-soft); color: var(--accent); }
     .st-selesai { background: var(--emerald-soft); color: var(--emerald); }
     .st-direncanakan { background: var(--amber-soft); color: var(--amber); }
     .st-tertunda { background: var(--danger-soft); color: var(--danger); }
 
     /* Focus Clock */
-    .focus-clock { font-size: 52px; font-weight: 700; text-align: center; margin: 16px 0; letter-spacing: -0.04em; }
+    .focus-clock { font-size: 54px; font-weight: 700; text-align: center; margin: 16px 0; letter-spacing: -0.04em; }
 
     /* Bottom Nav */
     .bottom-nav {
@@ -209,7 +345,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
@@ -226,8 +363,8 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 5px 10px;
+      border-radius: 9px;
       cursor: pointer;
       position: relative;
     }
@@ -247,7 +384,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 24, 27, 0.5);
+      background: rgba(24, 24, 27, 0.52);
       display: none;
       place-items: center;
       z-index: 100;
@@ -256,7 +393,7 @@
     .modal-backdrop.open { display: grid; }
     .modal {
       background: var(--surface);
-      border-radius: 12px;
+      border-radius: 14px;
       width: 100%;
       max-width: 440px;
       padding: 18px;
@@ -268,7 +405,7 @@
     .fg label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
     .fg input, .fg select, .fg textarea {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 13.5px;
@@ -291,15 +428,17 @@
 
     .toast {
       position: fixed;
-      bottom: 80px;
+      bottom: 84px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--ink);
       color: #fff;
       padding: 9px 14px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 12.5px;
       z-index: 200;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
     }
   </style>
 </head>
@@ -316,59 +455,60 @@
       </div>
       <div class="brand-text">
         <strong>KalaKarsa</strong>
-        <span>Waktu, Kampus &amp; Kepengurusan</span>
+        <span id="liveDateSub">Waktu &amp; Karya</span>
       </div>
     </div>
     <div class="top-actions">
-      <button class="btn btn-sm" onclick="resetDemo()" title="Reset Data Demo">Reset</button>
+      <button class="btn btn-sm" onclick="resetDemo()">Reset</button>
       <button class="btn btn-primary btn-sm" onclick="openSchedModal()">+ Jadwal</button>
     </div>
   </header>
 
   <main class="container">
+    <!-- Hero Spotlight -->
+    <div class="spotlight" id="spotlightCard">
+      <div>
+        <div class="greet" id="greetText">Selamat Datang</div>
+        <div class="next-title" id="nextUpTitle">Belum ada agenda terdekat</div>
+        <div class="next-meta mono" id="nextUpMeta">Ketuk + Jadwal untuk mulai mengatur waktu</div>
+      </div>
+      <div class="spotlight-badge mono" id="nextUpBadge">SIAP</div>
+    </div>
+
+    <!-- Stats -->
     <div class="stats">
-      <div class="stat-card">
-        <div class="lbl">Jadwal Hari Ini</div>
-        <div class="val mono" id="stToday">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="lbl">Mendatang (7 Hari)</div>
-        <div class="val mono" id="stUpcoming">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="lbl">Proker Berjalan</div>
-        <div class="val mono" id="stProker">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="lbl">Fokus Hari Ini</div>
-        <div class="val mono" id="stFocus">0m</div>
-      </div>
+      <div class="stat-card"><div class="val mono" id="stToday">0</div><div class="lbl">Hari Ini</div></div>
+      <div class="stat-card"><div class="val mono" id="stUpcoming">0</div><div class="lbl">7 Hari</div></div>
+      <div class="stat-card"><div class="val mono" id="stProker">0</div><div class="lbl">Proker</div></div>
+      <div class="stat-card"><div class="val mono" id="stFocus">0m</div><div class="lbl">Fokus</div></div>
     </div>
 
     <!-- PAGE: JADWAL -->
     <section id="page-schedule">
+      <div class="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b6f76" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" placeholder="Cari jadwal, rapat, atau kuliah..." oninput="renderSchedule()" />
+      </div>
+
+      <div class="chip-scroll" id="catChips"></div>
+
       <div class="controls">
-        <div class="segmented" id="scaleSeg">
-          <button class="active" data-scale="day" onclick="setScale('day')">Jam</button>
-          <button data-scale="week" onclick="setScale('week')">Minggu</button>
-          <button data-scale="month" onclick="setScale('month')">Bulan</button>
-          <button data-scale="year" onclick="setScale('year')">Tahun</button>
-        </div>
-        <select id="catFilter" class="btn btn-sm" onchange="renderSchedule()">
-          <option value="all">Semua Kategori</option>
-          <option value="rapat">Rapat Himpunan</option>
-          <option value="proker">Program Kerja</option>
-          <option value="akademik">Akademik Kampus</option>
-          <option value="deadline">Deadline</option>
-          <option value="pribadi">Pribadi</option>
-        </select>
-        <div class="date-nav">
-          <button class="btn btn-sm" onclick="navDate(-1)">&lt;</button>
-          <h2 id="dateLabel" class="mono"></h2>
-          <button class="btn btn-sm" onclick="navDate(1)">&gt;</button>
+        <div class="controls-top">
+          <div class="segmented" id="scaleSeg">
+            <button class="active" data-scale="day" onclick="setScale('day')">Jam</button>
+            <button data-scale="week" onclick="setScale('week')">Minggu</button>
+            <button data-scale="month" onclick="setScale('month')">Bulan</button>
+            <button data-scale="year" onclick="setScale('year')">Tahun</button>
+          </div>
           <button class="btn btn-sm" onclick="goToday()">Hari Ini</button>
         </div>
+        <div class="date-nav">
+          <button class="btn btn-sm" onclick="navDate(-1)">&lt; Mundur</button>
+          <h2 id="dateLabel" class="mono"></h2>
+          <button class="btn btn-sm" onclick="navDate(1)">Maju &gt;</button>
+        </div>
       </div>
+
       <div class="panel" id="scheduleWrap"></div>
     </section>
 
@@ -392,7 +532,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <div>
             <strong style="font-size:15px;">Kalender Akademik</strong>
-            <div style="font-size:11.5px;color:var(--muted);">KRS, UTS, UAS &amp; agenda kampus</div>
+            <div style="font-size:11.5px;color:var(--muted);">Kuliah, KRS, UTS, UAS &amp; Sidang</div>
           </div>
           <button class="btn btn-primary btn-sm" onclick="openSchedModal(null, null, '08:00', 'akademik')">+ Kampus</button>
         </div>
@@ -402,8 +542,20 @@
 
     <!-- PAGE: NOTIF -->
     <section id="page-notif" style="display:none;">
+      <div class="panel pad" style="margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:15px;">Notifikasi HP Android</strong>
+            <div style="font-size:11.5px;color:var(--muted);" id="notifPermStatus">Aktifkan izin agar pengingat muncul di status bar HP</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" onclick="requestPhoneNotifPerm()">Izin Notif</button>
+            <button class="btn btn-primary btn-sm" onclick="testPhoneNotif()">Tes Notif (3s)</button>
+          </div>
+        </div>
+      </div>
       <div class="panel pad">
-        <strong style="font-size:15px;display:block;margin-bottom:10px;">Notifikasi Jadwal Mendatang</strong>
+        <strong style="font-size:15px;display:block;margin-bottom:10px;">Jadwal Mendatang</strong>
         <div id="notifList"></div>
       </div>
     </section>
@@ -433,24 +585,24 @@
 
   <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="active" data-p="schedule" onclick="switchTab('schedule', this)">
+    <button class="active" data-p="schedule" onclick="switchTab('schedule')">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span>Jadwal</span>
     </button>
-    <button data-p="proker" onclick="switchTab('proker', this)">
+    <button data-p="proker" onclick="switchTab('proker')">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
       <span>Proker</span>
     </button>
-    <button data-p="academic" onclick="switchTab('academic', this)">
+    <button data-p="academic" onclick="switchTab('academic')">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
       <span>Kampus</span>
     </button>
-    <button data-p="notif" onclick="switchTab('notif', this)">
+    <button data-p="notif" onclick="switchTab('notif')">
       <span class="badge-dot mono" id="navBadge">0</span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       <span>Notif</span>
     </button>
-    <button data-p="focus" onclick="switchTab('focus', this)">
+    <button data-p="focus" onclick="switchTab('focus')">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span>Fokus</span>
     </button>
@@ -465,19 +617,20 @@
       <div class="fg"><label>Nama Jadwal</label><input id="sTitle" placeholder="Rapat BPH / UTS / Tugas" /></div>
       <div class="row2">
         <div class="fg"><label>Tanggal</label><input type="date" id="sDate" onchange="checkConflict()" /></div>
-        <div class="fg"><label>Kategori</label>
-          <select id="sCat">
-            <option value="rapat">Rapat Himpunan</option>
-            <option value="proker">Program Kerja</option>
-            <option value="akademik">Akademik Kampus</option>
-            <option value="deadline">Deadline</option>
-            <option value="pribadi">Pribadi</option>
-          </select>
-        </div>
+        <div class="fg"><label>Kategori</label><select id="sCat"></select></div>
       </div>
       <div class="row2">
         <div class="fg"><label>Mulai</label><input type="time" id="sStart" value="09:00" onchange="checkConflict()" /></div>
         <div class="fg"><label>Selesai</label><input type="time" id="sEnd" value="10:30" onchange="checkConflict()" /></div>
+      </div>
+      <div class="fg">
+        <label>Pengingat Notifikasi HP</label>
+        <select id="sReminder">
+          <option value="15m">15 menit sebelum mulai</option>
+          <option value="1h" selected>1 jam sebelum mulai</option>
+          <option value="1d">H-1 (1 hari sebelumnya)</option>
+          <option value="3d">H-3 (3 hari sebelumnya)</option>
+        </select>
       </div>
       <div class="fg"><label>Catatan</label><textarea id="sNotes" rows="2"></textarea></div>
       <div class="modal-actions">
@@ -534,26 +687,45 @@
     const MONTHS_S = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
     const DAYS = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 
-    const K_SCHED = 'kalakarsa_m_sched_v1';
-    const K_PROK = 'kalakarsa_m_prok_v1';
-    const K_FOCUS = 'kalakarsa_m_focus_v1';
+    const CATEGORIES = [
+      { id: 'rapat', label: 'Rapat Himpunan', color: '#1d4ed8' },
+      { id: 'proker', label: 'Program Kerja', color: '#6d28d9' },
+      { id: 'akademik', label: 'Akademik & Kuliah', color: '#0f766e' },
+      { id: 'ujian', label: 'Ujian / Kuis', color: '#be185d' },
+      { id: 'deadline', label: 'Deadline', color: '#dc2626' },
+      { id: 'kepanitiaan', label: 'Kepanitiaan', color: '#0369a1' },
+      { id: 'keuangan', label: 'Keuangan / Danus', color: '#b45309' },
+      { id: 'ibadah', label: 'Ibadah', color: '#15803d' },
+      { id: 'pribadi', label: 'Pribadi & Sehat', color: '#059669' }
+    ];
+
+    const K_SCHED = 'kalakarsa_m_sched_v2';
+    const K_PROK = 'kalakarsa_m_prok_v2';
+    const K_FOCUS = 'kalakarsa_m_focus_v2';
 
     let scale = 'day';
+    let activeCat = 'all';
     let curDate = new Date();
+    let selectedMonthDate = null;
     let focusSec = 25 * 60, focusRem = 25 * 60, focusTimer = null;
 
     const isoDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
     const fmtShort = s => { const d = new Date(s+'T00:00:00'); return `${String(d.getDate()).padStart(2,'0')} ${MONTHS_S[d.getMonth()]} ${d.getFullYear()}`; };
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const catColor = c => (CATEGORIES.find(x => x.id === c) || CATEGORIES[0]).color;
+    const catLabel = c => (CATEGORIES.find(x => x.id === c) || CATEGORIES[0]).label;
+
+    selectedMonthDate = isoDate(new Date());
 
     function defaults() {
       const t = new Date();
       return {
         schedules: [
-          { id: '1', title: 'Rapat Koordinasi BPH', date: isoDate(t), start: '09:00', end: '10:30', cat: 'rapat', done: false, notes: 'Review progres divisi' },
-          { id: '2', title: 'Ujian Tengah Semester (UTS)', date: isoDate(addDays(t, 2)), start: '08:00', end: '10:00', cat: 'akademik', done: false, notes: 'Ruang Kuliah 302' },
-          { id: '3', title: 'Deadline Proposal Seminar', date: isoDate(addDays(t, 3)), start: '17:00', end: '18:00', cat: 'deadline', done: false, notes: 'Kirim ke Pembina' }
+          { id: '1', title: 'Rapat Koordinasi BPH', date: isoDate(t), start: '09:00', end: '10:30', cat: 'rapat', reminder: '1h', done: false, notes: 'Review progres divisi' },
+          { id: '2', title: 'Kuliah Pemrograman Web', date: isoDate(addDays(t, 1)), start: '08:00', end: '10:00', cat: 'akademik', reminder: '15m', done: false, notes: 'Gedung Kuliah B' },
+          { id: '3', title: 'Ujian Tengah Semester (UTS)', date: isoDate(addDays(t, 2)), start: '10:00', end: '12:00', cat: 'ujian', reminder: '1d', done: false, notes: 'Ruang 302' },
+          { id: '4', title: 'Deadline LPJ Keuangan Danus', date: isoDate(addDays(t, 3)), start: '17:00', end: '18:00', cat: 'keuangan', reminder: '1d', done: false, notes: 'Kirim ke Bendahara' }
         ],
         prokers: [
           { id: 'p1', title: 'Seminar Nasional & Workshop', div: 'Acara & Program', pic: 'Nadia', start: isoDate(t), end: isoDate(addDays(t, 28)), status: 'berjalan', prog: 55, color: '#1d4ed8' },
@@ -580,7 +752,7 @@
       db.schedules = d.schedules;
       db.prokers = d.prokers;
       db.focusMins = 0;
-      save(); renderAll(); toast('Data demo direset.');
+      save(); renderAll(); syncPhoneNotifications(); toast('Data demo direset.');
     }
 
     function toast(msg) {
@@ -590,7 +762,97 @@
       setTimeout(() => el.remove(), 3000);
     }
 
-    function switchTab(p, btn) {
+    // Native Android Capacitor Local Notifications
+    function getLocalNotifPlugin() {
+      return window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins.LocalNotifications : null;
+    }
+
+    async function requestPhoneNotifPerm() {
+      const LN = getLocalNotifPlugin();
+      if (LN) {
+        const res = await LN.requestPermissions();
+        const granted = res.display === 'granted';
+        document.getElementById('notifPermStatus').textContent = granted ? 'Notifikasi HP Aktif & Siap Mengingatkan' : 'Izin notifikasi ditolak di pengaturan HP';
+        toast(granted ? 'Notifikasi HP diaktifkan!' : 'Izin notifikasi ditolak.');
+        if (granted) syncPhoneNotifications();
+      } else if ('Notification' in window) {
+        const p = await Notification.requestPermission();
+        toast(p === 'granted' ? 'Notifikasi browser aktif!' : 'Izin ditolak.');
+      }
+    }
+
+    async function testPhoneNotif() {
+      const LN = getLocalNotifPlugin();
+      const fireAt = new Date(Date.now() + 3000);
+      if (LN) {
+        await LN.requestPermissions();
+        await LN.schedule({
+          notifications: [{
+            id: 999999,
+            title: 'KalaKarsa • Tes Pengingat',
+            body: 'Notifikasi HP berhasil! Jadwal himpunan & kuliah siap diingatkan.',
+            schedule: { at: fireAt }
+          }]
+        });
+        toast('Tes notif dijadwalkan, tunggu 3 detik...');
+      } else if ('Notification' in window && Notification.permission === 'granted') {
+        setTimeout(() => new Notification('KalaKarsa • Tes Pengingat', { body: 'Notifikasi berhasil aktif!' }), 3000);
+        toast('Tes notif browser dalam 3 detik...');
+      } else {
+        toast('Simulasi Notif: Rapat Koordinasi BPH pukul 09:00');
+      }
+    }
+
+    async function syncPhoneNotifications() {
+      const LN = getLocalNotifPlugin();
+      if (!LN) return;
+      try {
+        const perm = await LN.checkPermissions();
+        if (perm.display !== 'granted') return;
+        const pending = await LN.getPending();
+        if (pending.notifications && pending.notifications.length) {
+          await LN.cancel({ notifications: pending.notifications.map(n => ({ id: n.id })) });
+        }
+
+        const leadMs = { '15m': 15 * 60000, '1h': 3600000, '1d': 86400000, '3d': 3 * 86400000 };
+        const now = Date.now();
+        const toSchedule = [];
+
+        db.schedules.forEach((s, idx) => {
+          if (s.done) return;
+          const evTime = new Date(`${s.date}T${s.start}:00`).getTime();
+          const triggerAt = evTime - (leadMs[s.reminder || '1h'] || 3600000);
+          if (triggerAt > now) {
+            toSchedule.push({
+              id: (idx + 1) * 10 + 1,
+              title: `KalaKarsa • ${catLabel(s.cat)}`,
+              body: `${s.title} (${fmtShort(s.date)} ${s.start})`,
+              schedule: { at: new Date(triggerAt) }
+            });
+          }
+        });
+
+        if (toSchedule.length) {
+          await LN.schedule({ notifications: toSchedule.slice(0, 40) });
+        }
+      } catch (e) {}
+    }
+
+    function initCategories() {
+      document.getElementById('sCat').innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.label}</option>`).join('');
+      const chips = [{ id: 'all', label: 'Semua' }, ...CATEGORIES];
+      document.getElementById('catChips').innerHTML = chips.map(c =>
+        `<button class="filter-pill ${activeCat === c.id ? 'active' : ''}" onclick="setCatFilter('${c.id}')">${c.label}</button>`
+      ).join('');
+    }
+
+    function setCatFilter(c) {
+      activeCat = c;
+      initCategories();
+      renderSchedule();
+    }
+
+    function switchTab(p) {
       document.querySelectorAll('main section').forEach(s => s.style.display = 'none');
       document.getElementById(`page-${p}`).style.display = 'block';
       document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.p === p));
@@ -611,11 +873,38 @@
       renderSchedule();
     }
 
-    function goToday() { curDate = new Date(); renderSchedule(); }
+    function goToday() {
+      curDate = new Date();
+      selectedMonthDate = isoDate(curDate);
+      renderSchedule();
+    }
+
+    function renderSpotlight() {
+      const h = new Date().getHours();
+      const greet = h < 11 ? 'Selamat Pagi' : h < 15 ? 'Selamat Siang' : h < 18 ? 'Selamat Sore' : 'Selamat Malam';
+      document.getElementById('greetText').textContent = greet;
+      document.getElementById('liveDateSub').textContent = fmtShort(isoDate(new Date()));
+
+      const tIso = isoDate(new Date()), tDate = new Date(tIso + 'T00:00:00');
+      const next = db.schedules
+        .filter(s => !s.done && s.date >= tIso)
+        .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start))[0];
+
+      if (next) {
+        const diff = Math.round((new Date(next.date + 'T00:00:00') - tDate) / 86400000);
+        document.getElementById('nextUpTitle').textContent = next.title;
+        document.getElementById('nextUpMeta').textContent = `${fmtShort(next.date)} • ${next.start}-${next.end} • ${catLabel(next.cat)}`;
+        document.getElementById('nextUpBadge').textContent = diff === 0 ? 'HARI INI' : diff === 1 ? 'BESOK' : `H-${diff}`;
+      } else {
+        document.getElementById('nextUpTitle').textContent = 'Semua agenda beres';
+        document.getElementById('nextUpMeta').textContent = 'Ketuk + Jadwal untuk menambahkan kegiatan baru';
+        document.getElementById('nextUpBadge').textContent = 'SANTAI';
+      }
+    }
 
     function renderSchedule() {
-      const cat = document.getElementById('catFilter').value;
-      const list = db.schedules.filter(s => cat === 'all' || s.cat === cat);
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const list = db.schedules.filter(s => (activeCat === 'all' || s.cat === activeCat) && (!q || s.title.toLowerCase().includes(q) || (s.notes || '').toLowerCase().includes(q)));
       const wrap = document.getElementById('scheduleWrap');
       const lbl = document.getElementById('dateLabel');
 
@@ -626,7 +915,13 @@
         for (let h = 6; h <= 22; h++) {
           const hh = String(h).padStart(2, '0');
           const slots = list.filter(s => s.date === iso && parseInt(s.start.split(':')[0], 10) === h);
-          html += `<div class="hour-row"><div class="hour-label mono">${hh}:00</div><div class="hour-slot" onclick="openSchedModal(null,'${iso}','${hh}:00')">${slots.map(e => `<div class="chip cat-${e.cat} ${e.done ? 'done' : ''}" onclick="event.stopPropagation();openSchedModal('${e.id}')"><span class="mono">${e.start}</span><span>${esc(e.title)}</span></div>`).join('')}</div></div>`;
+          html += `<div class="hour-row"><div class="hour-label mono">${hh}:00</div><div class="hour-slot" onclick="openSchedModal(null,'${iso}','${hh}:00')">${slots.map(e => `
+            <div class="chip cat-${e.cat} ${e.done ? 'done' : ''}" onclick="event.stopPropagation();openSchedModal('${e.id}')">
+              <span class="check-box" onclick="event.stopPropagation();toggleDone('${e.id}')">${e.done ? '✓' : ''}</span>
+              <span class="mono">${e.start}</span>
+              <span>${esc(e.title)}</span>
+            </div>
+          `).join('')}</div></div>`;
         }
         wrap.innerHTML = html;
       } else if (scale === 'week') {
@@ -636,19 +931,48 @@
         for (let i = 0; i < 7; i++) {
           const d = addDays(start, i), iso = isoDate(d);
           const ev = list.filter(s => s.date === iso);
-          html += `<div class="item-card" onclick="openSchedModal(null,'${iso}','09:00')"><strong>${DAYS[d.getDay()]}, ${fmtShort(iso)}</strong><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">${ev.map(e => `<span class="chip cat-${e.cat}" onclick="event.stopPropagation();openSchedModal('${e.id}')">${e.start} ${esc(e.title)}</span>`).join('') || '<span style="font-size:11.5px;color:var(--muted);">Kosong</span>'}</div></div>`;
+          html += `<div class="item-card" onclick="openSchedModal(null,'${iso}','09:00')"><strong>${DAYS[d.getDay()]}, ${fmtShort(iso)}</strong><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">${ev.map(e => `<span class="chip cat-${e.cat} ${e.done ? 'done' : ''}" onclick="event.stopPropagation();openSchedModal('${e.id}')">${e.start} ${esc(e.title)}</span>`).join('') || '<span style="font-size:11.5px;color:var(--muted);">Kosong</span>'}</div></div>`;
         }
         wrap.innerHTML = html + '</div>';
       } else if (scale === 'month') {
         const y = curDate.getFullYear(), m = curDate.getMonth();
         lbl.textContent = `${MONTHS[m]} ${y}`;
         const first = new Date(y, m, 1), start = addDays(first, -first.getDay()), tIso = isoDate(new Date());
+        if (!selectedMonthDate || !selectedMonthDate.startsWith(`${y}-${String(m+1).padStart(2,'0')}`)) {
+          selectedMonthDate = `${y}-${String(m+1).padStart(2,'0')}-01`;
+        }
+
         let html = '<div class="month-weekdays">' + DAYS.map(d => `<div>${d}</div>`).join('') + '</div><div class="month-grid">';
         for (let i = 0; i < 42; i++) {
           const d = addDays(start, i), iso = isoDate(d), ev = list.filter(s => s.date === iso);
-          html += `<div class="month-cell ${d.getMonth() !== m ? 'other' : ''}" onclick="openSchedModal(null,'${iso}','09:00')"><div class="day-num ${iso === tIso ? 'today' : ''}">${d.getDate()}</div>${ev.slice(0,2).map(e => `<div class="dot-pill cat-${e.cat}">${esc(e.title)}</div>`).join('')}</div>`;
+          html += `
+            <div class="month-cell ${d.getMonth() !== m ? 'other' : ''} ${iso === selectedMonthDate ? 'selected' : ''}" onclick="selectMonthDay('${iso}')">
+              <div class="day-num ${iso === tIso ? 'today' : ''}">${d.getDate()}</div>
+              <div class="dots-row">${ev.slice(0, 4).map(e => `<span class="ev-dot" style="background:${catColor(e.cat)};"></span>`).join('')}</div>
+            </div>
+          `;
         }
-        wrap.innerHTML = html + '</div>';
+        html += '</div>';
+
+        const selEvents = list.filter(s => s.date === selectedMonthDate).sort((a,b) => a.start.localeCompare(b.start));
+        html += `
+          <div class="selected-day-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:13px;">Agenda ${fmtShort(selectedMonthDate)}</strong>
+              <button class="btn btn-primary btn-sm" onclick="openSchedModal(null,'${selectedMonthDate}','09:00')">+ Tambah</button>
+            </div>
+            ${selEvents.map(e => `
+              <div class="item-card" style="background:var(--surface);" onclick="openSchedModal('${e.id}')">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong>${esc(e.title)}</strong>
+                  <span class="mono" style="font-size:11px;">${e.start}-${e.end}</span>
+                </div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">${catLabel(e.cat)}</div>
+              </div>
+            `).join('') || '<p style="font-size:12px;color:var(--muted);">Belum ada jadwal di tanggal ini.</p>'}
+          </div>
+        `;
+        wrap.innerHTML = html;
       } else {
         const y = curDate.getFullYear();
         lbl.textContent = `Tahun ${y}`;
@@ -656,15 +980,24 @@
         for (let m = 0; m < 12; m++) {
           const p = `${y}-${String(m+1).padStart(2,'0')}`;
           const cnt = list.filter(s => s.date.startsWith(p)).length;
-          html += `<div class="year-card" onclick="curDate=new Date(${y},${m},1);setScale('month')"><strong>${MONTHS[m]}</strong><div style="font-size:12px;color:var(--muted);margin-top:4px;">${cnt} jadwal</div></div>`;
+          html += `<div class="year-card" onclick="curDate=new Date(${y},${m},1);setScale('month')"><strong>${MONTHS_S[m]}</strong><div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:4px;">${cnt} jadwal</div></div>`;
         }
         wrap.innerHTML = html + '</div>';
       }
     }
 
+    function selectMonthDay(iso) {
+      selectedMonthDate = iso;
+      renderSchedule();
+    }
+
+    function toggleDone(id) {
+      db.schedules = db.schedules.map(s => s.id === id ? { ...s, done: !s.done } : s);
+      save(); renderAll(); syncPhoneNotifications();
+    }
+
     function renderProkers() {
-      const el = document.getElementById('prokerList');
-      el.innerHTML = db.prokers.map(p => `
+      document.getElementById('prokerList').innerHTML = db.prokers.map(p => `
         <div class="item-card" onclick="openProkerModal('${p.id}')">
           <div style="display:flex;justify-content:space-between;gap:8px;">
             <strong>${esc(p.title)}</strong>
@@ -680,17 +1013,17 @@
 
     function renderAcademic() {
       const t = new Date(isoDate(new Date()) + 'T00:00:00');
-      const items = db.schedules.filter(s => s.cat === 'akademik').sort((a,b) => a.date.localeCompare(b.date));
+      const items = db.schedules.filter(s => s.cat === 'akademik' || s.cat === 'ujian').sort((a,b) => a.date.localeCompare(b.date));
       document.getElementById('academicList').innerHTML = items.map(s => {
         const diff = Math.round((new Date(s.date+'T00:00:00') - t) / 86400000);
         const tag = diff < 0 ? 'Lewat' : diff === 0 ? 'Hari Ini' : diff === 1 ? 'Besok' : `H-${diff}`;
-        return `<div class="item-card" style="border-left:3px solid var(--teal);" onclick="openSchedModal('${s.id}')"><div style="display:flex;justify-content:space-between;"><strong>${esc(s.title)}</strong><span class="mono" style="font-size:11px;color:var(--teal);">${tag}</span></div><div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:3px;">${fmtShort(s.date)} • ${s.start}-${s.end}</div></div>`;
+        return `<div class="item-card" style="border-left:3px solid ${catColor(s.cat)};" onclick="openSchedModal('${s.id}')"><div style="display:flex;justify-content:space-between;"><strong>${esc(s.title)}</strong><span class="mono" style="font-size:11px;color:${catColor(s.cat)};">${tag}</span></div><div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:3px;">${fmtShort(s.date)} • ${s.start}-${s.end} • ${catLabel(s.cat)}</div></div>`;
       }).join('') || '<p style="font-size:12px;color:var(--muted);">Belum ada agenda kampus.</p>';
     }
 
     function renderNotifs() {
       const tIso = isoDate(new Date()), tDate = new Date(tIso + 'T00:00:00');
-      const up = db.schedules.filter(s => s.date >= tIso).sort((a,b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+      const up = db.schedules.filter(s => !s.done && s.date >= tIso).sort((a,b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
       const next7 = up.filter(s => Math.round((new Date(s.date+'T00:00:00') - tDate) / 86400000) <= 7);
 
       document.getElementById('stToday').textContent = db.schedules.filter(s => s.date === tIso).length;
@@ -702,11 +1035,10 @@
       document.getElementById('notifList').innerHTML = up.map(s => {
         const diff = Math.round((new Date(s.date+'T00:00:00') - tDate) / 86400000);
         const tag = diff === 0 ? 'Hari Ini' : diff === 1 ? 'Besok' : `H+${diff}`;
-        return `<div class="item-card" onclick="openSchedModal('${s.id}')"><div style="display:flex;justify-content:space-between;"><strong>${esc(s.title)}</strong><span class="mono" style="font-size:11px;">${tag}</span></div><div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:3px;">${fmtShort(s.date)} • ${s.start}-${s.end}</div></div>`;
+        return `<div class="item-card" onclick="openSchedModal('${s.id}')"><div style="display:flex;justify-content:space-between;"><strong>${esc(s.title)}</strong><span class="mono" style="font-size:11px;">${tag}</span></div><div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:3px;">${fmtShort(s.date)} • ${s.start}-${s.end} • Pengingat ${s.reminder || '1h'}</div></div>`;
       }).join('') || '<p style="font-size:12px;color:var(--muted);">Tidak ada jadwal mendatang.</p>';
 
-      const sel = document.getElementById('focusSelect');
-      sel.innerHTML = '<option value="Fokus Mandiri">Fokus Mandiri</option>' + db.schedules.filter(s => s.date === tIso).map(s => `<option value="${esc(s.title)}">${esc(s.title)}</option>`).join('');
+      document.getElementById('focusSelect').innerHTML = '<option value="Fokus Mandiri">Fokus Mandiri</option>' + db.schedules.filter(s => s.date === tIso).map(s => `<option value="${esc(s.title)}">${esc(s.title)}</option>`).join('');
     }
 
     function checkConflict() {
@@ -735,6 +1067,7 @@
         document.getElementById('sCat').value = s.cat;
         document.getElementById('sStart').value = s.start;
         document.getElementById('sEnd').value = s.end;
+        document.getElementById('sReminder').value = s.reminder || '1h';
         document.getElementById('sNotes').value = s.notes || '';
         del.style.display = 'inline-flex';
       } else {
@@ -745,6 +1078,7 @@
         document.getElementById('sCat').value = dCat;
         document.getElementById('sStart').value = dStart;
         document.getElementById('sEnd').value = `${String(Math.min(23, parseInt(dStart.split(':')[0],10)+1)).padStart(2,'0')}:00`;
+        document.getElementById('sReminder').value = '1h';
         document.getElementById('sNotes').value = '';
         del.style.display = 'none';
       }
@@ -761,6 +1095,7 @@
         cat: document.getElementById('sCat').value,
         start: document.getElementById('sStart').value,
         end: document.getElementById('sEnd').value,
+        reminder: document.getElementById('sReminder').value,
         notes: document.getElementById('sNotes').value.trim(),
         done: false
       };
@@ -769,13 +1104,13 @@
       if (conf.length && !force) return toast('Jadwal bentrok! Klik Tetap Simpan jika disengaja.');
       if (id) db.schedules = db.schedules.map(x => x.id === id ? item : x);
       else db.schedules.push(item);
-      save(); closeM('schedModal'); renderAll(); toast('Jadwal disimpan.');
+      save(); closeM('schedModal'); renderAll(); syncPhoneNotifications(); toast('Jadwal disimpan & pengingat aktif.');
     }
 
     function delSched() {
       const id = document.getElementById('sId').value;
       db.schedules = db.schedules.filter(x => x.id !== id);
-      save(); closeM('schedModal'); renderAll(); toast('Jadwal dihapus.');
+      save(); closeM('schedModal'); renderAll(); syncPhoneNotifications(); toast('Jadwal dihapus.');
     }
 
     function openProkerModal(id = null) {
@@ -863,8 +1198,9 @@
     }
 
     function closeM(id) { document.getElementById(id).classList.remove('open'); }
-    function renderAll() { renderSchedule(); renderProkers(); renderAcademic(); renderNotifs(); }
+    function renderAll() { initCategories(); renderSpotlight(); renderSchedule(); renderProkers(); renderAcademic(); renderNotifs(); }
     renderAll();
+    requestPhoneNotifPerm();
   </script>
 </body>
 </html>

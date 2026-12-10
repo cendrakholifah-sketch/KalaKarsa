@@ -397,6 +397,10 @@
     .cat-pribadi { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
     .cat-deadline { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
     .cat-akademik { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+    .cat-ujian { background: #fdf2f8; color: #be185d; border-color: #fbcfe8; }
+    .cat-kepanitiaan { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+    .cat-keuangan { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+    .cat-ibadah { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
 
     .check-dot {
       width: 15px;
@@ -424,13 +428,15 @@
 
     .month-weekdays {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       background: var(--surface-2);
       border-bottom: 1px solid var(--border);
     }
     .month-weekdays div { padding: 9px; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); }
-    .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
     .month-cell {
+      min-width: 0;
+      overflow: hidden;
       min-height: 104px;
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -829,8 +835,12 @@
             <option value="rapat">Rapat &amp; Koordinasi</option>
             <option value="proker">Program Kerja</option>
             <option value="akademik">Kalender Akademik (Kampus)</option>
+            <option value="ujian">Ujian / Kuis</option>
             <option value="deadline">Deadline</option>
-            <option value="pribadi">Pribadi</option>
+            <option value="kepanitiaan">Kepanitiaan / Event</option>
+            <option value="keuangan">Keuangan / Danus</option>
+            <option value="ibadah">Ibadah</option>
+            <option value="pribadi">Pribadi &amp; Kesehatan</option>
           </select>
         </div>
 
@@ -995,8 +1005,12 @@
             <option value="rapat">Rapat &amp; Koordinasi</option>
             <option value="proker">Program Kerja</option>
             <option value="akademik">Kalender Akademik (Kampus)</option>
+            <option value="ujian">Ujian / Kuis</option>
             <option value="deadline">Deadline</option>
-            <option value="pribadi">Pribadi</option>
+            <option value="kepanitiaan">Kepanitiaan / Event</option>
+            <option value="keuangan">Keuangan / Danus</option>
+            <option value="ibadah">Ibadah</option>
+            <option value="pribadi">Pribadi &amp; Kesehatan</option>
           </select>
         </div>
       </div>
